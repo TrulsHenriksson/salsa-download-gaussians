@@ -14,8 +14,11 @@ function downloadGaussian(){
         csvContent += "\n"
         csvContent += chunk[0].slice(1) + ","
         csvContent += chunk[1].matchAll(/-?\d+(?:\.\d+)?/g).join(",") + ","
+        if (chunk[1].endsWith("(at limit)")) csvContent += "0.0,"
         csvContent += chunk[2].matchAll(/-?\d+(?:\.\d+)?/g).join(",") + ","
+        if (chunk[2].endsWith("(at limit)")) csvContent += "0.0,"
         csvContent += chunk[3].matchAll(/-?\d+(?:\.\d+)?/g).join(",")
+        if (chunk[3].endsWith("(at limit)")) csvContent += ",0.0"
     }
 
     let filename = [...document.getElementsByClassName("cursor-pointer text-left")].filter(el => !el.parentElement.classList.contains("border-transparent"))[0].innerText
